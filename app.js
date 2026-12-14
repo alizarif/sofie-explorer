@@ -59,7 +59,10 @@ function period(){
  return `<div class="field pop">Period<button class="datebtn" data-act="period" aria-haspopup="true" aria-expanded="${menu==='period'}">${ico('calendar',15)}<span class="label">${active?'All waves':s.start+' – '+s.end}</span>${ico('down',15)}</button>
  ${menu==='period'?`<div class="menu"><div class="range"><div class="row">${picker(['start','From',opts])}${picker(['end','To',opts])}</div><div class="preset">${presets.map(([t,l,r])=>{let b=a.filter(w=>w>=l&&w<=r);return b.length?`<button data-act="range" data-value="${b[0]}|${b.at(-1)}">${t} · ${b.length} waves</button>`:''}).join('')}</div></div></div>`:''}</div>`
 }
-const citation=`<article class="card methods"><p>Puzzello, Daniela, and Ali Zarifhonarvar. 2026. “Simulating Firms’ Inflation Expectations with a Multi-Agent AI Framework.” <em>Working paper.</em></p></article>`;
+const citation=`<article class="card methods">
+ <p>Puzzello, Daniela, and Ali Zarifhonarvar. 2026. “Simulating Firms’ Inflation Expectations with a Multi-Agent AI Framework.” <em>Working paper.</em></p>
+ <a href="https://github.com/alizarif/sofie-explorer/tree/main/replication" target="_blank" rel="noopener noreferrer">Replication data and code on GitHub <span aria-hidden="true">↗</span></a>
+</article>`;
 function headers(){
  const [,title,desc]=pages[page];
  document.title=title+' · SoFIE Explorer';

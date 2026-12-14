@@ -1,0 +1,20 @@
+table,id,wording
+A1,Q1,What do you think will be the inflation rate (for the Consumer Price Index) over the next 12 months? Please provide an answer in an annual percentage rate.
+A1,Q2A,What annual inflation rate do you think the U.S. Federal Reserve is trying to achieve on average?
+A1,Q2B,What do you think has been the annual inflation rate (for the Consumer Price Index) over the last twelve months? Please provide an answer in annual percentage rate.
+A1,Q2C,What do you think will be the average inflation rate (for the Consumer Price Index) over the next 5 years? Please provide an average annual percentage rate.
+A1,Q2D,What do you think is the probability that the annual inflation rate (for the Consumer Price Index) over the next 12 months will exceed 5%?
+A3,CEO,Overall business strategy and market positioning; competitive landscape and industry trends; long-term growth and stakeholder value; strategic response to the current economic environment.
+A3,CFO,Financial planning and capital allocation; cost management and margin protection; interest rate impacts on debt and investments; cash flow and working capital management.
+A3,CMO,Customer demand and pricing power; consumer sentiment and spending patterns; competitive pricing dynamics; market positioning and brand value.
+A3,COO,"Supply chain costs and reliability; labor markets and wage pressures; operational efficiency and productivity; input cost trends (raw materials, energy, logistics)."
+A4,Q2A.1,How confident are you that the U.S. Federal Reserve will achieve this inflation rate in five years?
+A4,Q2C.1,"Looking further ahead, what inflation rate do you think is optimal for the U.S. economy over the five-year period between five and ten years from now? Please provide an average annual percentage rate."
+A4,Q2D.1,What do you think is the probability that the annual inflation rate (for the Consumer Price Index) over the next 12 months will be below 1%?
+A4,Q3AC.1,"Twelve months from now, what do you expect will be the change in average prices for your firm (relative to the current level; in percent)?"
+A4,Q3AC.2,"Twelve months from now, what do you expect will be the change in average unit cost for your firm (relative to the current level; in percent)?"
+A4,Q3B.1,"Twelve months from now, what do you expect will be the change in employment in your firm (relative to the current level; in percent)?"
+A4,Q3B.2,"Twelve months from now, what do you expect will be the change in average wages in your firm (relative to the current level; in percent)?"
+A4,Q3B.3,"Twelve months from now, what do you expect will be the change in R&D spending in your firm (relative to the current level; in percent)?"
+A4,Q3D,What do you think will be the average economic growth rate (as measured by the real GDP growth rate) over the next 12 months? Please provide an answer in annual percentage rate.
+A4,Q3D.1,"Compared to the average uncertainty you experience, how would you characterize the outlook in your sector over the next 12 months?"

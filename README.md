@@ -1,6 +1,6 @@
 # SoFIE Explorer
 
-[Open the dashboard](https://alizarif.github.io/sofie-explorer/)
+[Open the dashboard](https://alizarif.github.io/sofie-explorer/) · [Replication data and code](replication/)
 
 Puzzello, Daniela, and Ali Zarifhonarvar. 2026. “Simulating Firms’ Inflation Expectations with a Multi-Agent AI Framework.” *Working paper.*
 
@@ -15,3 +15,7 @@ The first selected simulated series determines the summary cards. Forecast error
 Six-model pools combine each respondent’s forecasts within a firm before averaging over firms. The two ten-trial series cover the national sample only. For rotating questions they cover only the Chairman. Table A16 retains the recorded outliers in the narrative scores.
 
 The site uses aggregate statistics from the paper’s replication package. It runs locally by opening `index.html` in a browser and uses no external libraries or model calls.
+
+## Replication
+
+The [replication folder](replication/) contains the data, Python scripts and [instructions](replication/README.md) to reproduce the paper’s empirical results offline. The dashboard runs independently of the Python analysis.

@@ -35,9 +35,9 @@ function timeView(page,s){
  let question=page==='cutoffs'?'Q1':choose('question','Survey question',page==='retro'?retroqs:qs);
  const refRows=DATA.studies.ref.filter(r=>r[0]===question);
  const benchmark=()=>refRows.forEach(([,w,m,d])=>push('survey',w,null,m,d));
- const simple=['forecasts','models','memory'].includes(page);
+ const simple=page==='forecasts'||page==='memory';
  if(simple){
-   const memory=page==='memory',multi=page==='models';
+   const memory=page==='memory',multi=page==='forecasts'&&s.compare==='models';
    let source=memory?DATA.memory:DATA.boards;
    let model=multi?'':choose('model',memory?'Experiment sample':'Model',memory?mems:models);
    let trial=model.startsWith('trial-');
@@ -49,7 +49,6 @@ function timeView(page,s){
    }
    const within=focus==='Disagreement';
    if(!within)benchmark();
-   const avail=unique(rows.map(r=>r.id));
    if(memory){
      options=['E0','E1','E2','E3','E3p','E4','survey'];
      defaults=['E0','E1','E2','E4','survey'];paper=model==='original'?'5':'A14';
@@ -58,6 +57,7 @@ function timeView(page,s){
    }else if(multi){
      options=[...Object.keys(models),'survey'];
      defaults=['gpt-4o-mini','gpt-6-luna','claude-haiku-5.5','pool-mean','survey'];
+     if(s.model&&options.includes(s.model))defaults=unique([s.model,...defaults]);
      paper='A41';note='The six-model pools combine responses for each firm and role before averaging across firms. They exclude the repeat and titles-only runs.';
      if(within){how={mean:'Mean role SD'};unit='pp';note='Each point averages the SD across four executives within a firm. No survey counterpart is available.'}
    }else{
@@ -67,7 +67,7 @@ function timeView(page,s){
        options.push('sce','spf','cpi');
      }
      if(question==='Q2B'){refRows.forEach(r=>push('cpi',r[1],null,r[7]));options.push('cpi')}
-     defaults=['Chairman','survey'];
+     defaults=[roles.includes(s.focus)?s.focus:'Chairman','survey'];
      if(trial){note='Ten trials are summarized within each firm. The median uses the nearest submitted forecast. Rotating questions include the Chairman only.';paper='A37'}
      else if(model.startsWith('pool-')){note='Each respondent’s six forecasts are pooled within the firm before computing wave means and SDs. The two GPT-4o mini replications are excluded.';paper='A41'}
      else if(model.endsWith('-titles')||model.endsWith('-repeat')){note='The repeat retains the original prompts. Titles only removes role-specific perspective descriptions.';paper='A38'}

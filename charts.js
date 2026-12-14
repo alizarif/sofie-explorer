@@ -129,20 +129,3 @@ function drawChart(view){
  svg.onpointermove=hover;svg.onpointerdown=hover;svg.onpointerleave=hide;svg.onblur=hide;
  svg.onkeydown=e=>{if(e.key==='Escape')hide();if(e.key.startsWith('Arrow')){e.preventDefault();show(index+(['ArrowRight','ArrowDown'].includes(e.key)?1:-1))}};
 }
-function exportedSVG(view,subtitle){
- const chart=$('#plot svg');if(!chart)return null;
- const copy=chart.cloneNode(true);copy.querySelector('#cursor')?.remove();
- const w=+copy.getAttribute('width'),h=+copy.getAttribute('height');
- const W=Math.max(w+56,700),space=Math.floor((W-60)/7),wrap=t=>{
-   const lines=[''];for(const word of t.split(' ')){if((lines.at(-1)+' '+word).length>space)lines.push('');lines[lines.length-1]+=word+' '}return lines;
- };
- let top=47,body=`<text x="28" y="30" font-size="18" font-weight="bold">${esc(view.title)}</text>`;
- for(const row of wrap(subtitle)){top+=14;body+=`<text x="28" y="${top}" fill="#52647d" font-size="12">${esc(row)}</text>`}
- let x=28;top+=24;
- for(const s of view.series){
-   let len=s.name.length*7+45;if(x+len>W-25){x=28;top+=22}
-   body+=`<line x1="${x}" x2="${x+19}" y1="${top-4}" y2="${top-4}" stroke="${s.color}" stroke-width="3" ${s.dash?'stroke-dasharray="5 3"':''}/><text x="${x+25}" y="${top}" font-size="12">${esc(s.name)}</text>`;x+=len;
- }
- top+=13;const H=top+h+40;
- return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" font-family="Arial, sans-serif" viewBox="0 0 ${W} ${H}" fill="#17263d"><rect width="100%" height="100%" fill="white"/>${body}<g transform="translate(${(W-w)/2},${top})">${copy.innerHTML}</g><text x="28" y="${H-14}" font-size="11" fill="#687a91">SoFIE Explorer  ·  Puzzello &amp; Zarifhonarvar (2026)${view.band?'  ·  Shading shows ±1 cross-firm SD.':''}</text></svg>`
-}

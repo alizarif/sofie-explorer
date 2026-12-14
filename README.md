@@ -2,13 +2,16 @@
 
 [Open the dashboard](https://alizarif.github.io/sofie-explorer/)
 
-Interactive companion to *Simulating Firms’ Inflation Expectations with a Multi-Agent AI Framework* by Daniela Puzzello and Ali Zarifhonarvar, December 2026.
+Puzzello, Daniela, and Ali Zarifhonarvar. 2026. “Simulating Firms’ Inflation Expectations with a Multi-Agent AI Framework.” *Working paper.*
 
-- Compare simulated forecasts and published SoFIE results by survey question, model, firm sample and quarter.
-- Inspect disagreement, memory, information treatments, regional samples, executive narratives and retrospective questions.
-- Choose **Series** to change the lines. Open **Paper tables** to filter rows and plot a numeric column.
-- Use **Share view** to copy a filtered link or **Export** to save CSV, SVG or PNG files.
+- In **Forecast explorer**, switch between **Compare respondents** and **Compare models**. Both views use the same question, firm sample and period. Open **Series** to choose which lines to plot.
+- Explore executive narratives, memory, retrospective questions and model cutoffs.
+- In **Paper tables**, filter and sort the eight main tables and 42 appendix tables, or plot a numeric column for the visible rows.
 
-This static site uses aggregate statistics from the V2 replication. It contains no firm-level response files or API credentials. Data definitions, coverage and known differences from the paper appear in **About the study**. Changes to the replication data require a new aggregate export.
+## Reading the results
 
-To run locally, download the repository and open `index.html`. The site uses browser-native JavaScript and SVG, with no external libraries or model calls.
+The first selected simulated series determines the summary cards. Forecast errors compare wave means over matching quarters. The cross-firm standard deviation measures dispersion across simulated firms for one respondent. The SoFIE benchmark remains national when a subgroup is selected.
+
+Six-model pools combine each respondent’s forecasts within a firm before averaging over firms. The two ten-trial series cover the national sample only. For rotating questions they cover only the Chairman. Table A16 retains the recorded outliers in the narrative scores.
+
+The site uses aggregate statistics from the paper’s replication package. It runs locally by opening `index.html` in a browser and uses no external libraries or model calls.

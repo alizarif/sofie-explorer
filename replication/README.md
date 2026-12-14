@@ -21,10 +21,11 @@ All tables and figures are saved in `output/`. No API key is required.
 
 ```bibtex
 @unpublished{puzzello2026simulating,
-  author = {Puzzello, Daniela and Zarifhonarvar, Ali},
-  title  = {Simulating Firms' Inflation Expectations with a Multi-Agent {AI} Framework},
-  year   = {2026},
-  note   = {Working Paper},
-  url    = {https://github.com/alizarif/sofie-explorer}
+  author        = {Puzzello, Daniela and Zarifhonarvar, Ali},
+  title         = {Simulating Firms' Inflation Expectations with a Multi-Agent {AI} Framework},
+  year          = {2026},
+  doi           = {10.2139/ssrn.7340500},
+  url           = {https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7340500},
+  note          = {Working paper, December 2026},
 }
 ```
